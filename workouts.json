@@ -554,6 +554,692 @@
         }
       ],
       "progression": "On bag rounds, increase to 3-minute rounds when 2 minutes feels manageable. Add a fourth round before increasing round length. On the power circuit, increase slam reps and band resistance as grip and core strength improve."
+    },
+    {
+      "id": "climbing-prep",
+      "name": "Climbing Prep",
+      "type": "upper",
+      "typeLabel": "Climbing / upper",
+      "blocks": [
+        {
+          "title": "Block 1 \u2014 Finger & grip strength",
+          "rest": "90s rest between sets \u2014 fingers need full recovery",
+          "note": "3 sets \u2014 the hangboard is the priority here, don't rush it",
+          "exercises": [
+            {
+              "name": "Crimp hang",
+              "sets": "3 \u00d7 10\u201315 sec hold",
+              "note": "Hangboard \u2014 half crimp position",
+              "tip": "Half crimp: fingers at 90\u00b0, thumb wrapped or out. Full crimp adds stress \u2014 start half. Engage the shoulder \u2014 don't hang passively. Rest fully between sets. If fingers feel tweaky, stop."
+            },
+            {
+              "name": "Pinch hang",
+              "sets": "3 \u00d7 10\u201315 sec hold",
+              "note": "Hangboard or pinch a weight plate",
+              "tip": "Thumb opposing fingers. Squeeze actively through the whole hold \u2014 this isn't passive. Pinch strength is often the weak link on overhangs and slopers."
+            }
+          ]
+        },
+        {
+          "title": "Block 2 \u2014 Pulling strength circuit",
+          "rest": "75s between rounds",
+          "note": "2 rounds \u2014 the pulling patterns climbing demands",
+          "exercises": [
+            {
+              "name": "Single-arm DB row",
+              "sets": "2 \u00d7 10 per side",
+              "note": "Heaviest DB \u2014 this is your lat and scapular retractor work",
+              "tip": "Full protraction at the bottom, full retraction at the top. Climbing pulls hard through this exact range. No momentum."
+            },
+            {
+              "name": "Resistance band archer",
+              "sets": "2 \u00d7 12 per side",
+              "note": "",
+              "tip": "Pull one elbow back like drawing a bow. Mimics the pulling mechanics of a lock-off move. Rotate slightly through the torso."
+            },
+            {
+              "name": "Face pull (band)",
+              "sets": "2 \u00d7 15",
+              "note": "Anchor band at face height",
+              "tip": "Elbows high and wide, hands to ears. Protects the rotator cuff from the repetitive overhead stress of climbing. Do this every session."
+            }
+          ]
+        },
+        {
+          "title": "Block 3 \u2014 Core tension & hip mobility",
+          "rest": "60s between rounds",
+          "note": "2 rounds \u2014 core tension and hip flexibility both matter on the wall",
+          "exercises": [
+            {
+              "name": "Hollow body hold",
+              "sets": "2 \u00d7 3 \u00d7 20 sec",
+              "note": "",
+              "tip": "Lower back pressed into floor, arms overhead, legs extended and lifted. This is the body position you hold on an overhang. Build the endurance here."
+            },
+            {
+              "name": "Copenhagen plank",
+              "sets": "2 \u00d7 20 sec per side",
+              "note": "Top foot on bench",
+              "tip": "Side plank with top foot elevated. Adductor and oblique strength \u2014 critical for high foot placements and hip turns on the wall."
+            },
+            {
+              "name": "Hip rotation stretch",
+              "sets": "2 \u00d7 30 sec per side",
+              "note": "",
+              "tip": "Figure-four or pigeon. Hip flexibility directly limits high foot placement and drop-knee technique. This is skill work, not just stretching."
+            }
+          ]
+        },
+        {
+          "title": "Shoulder cool-down",
+          "rest": "No rest \u2014 slow and deliberate",
+          "note": "Done once \u2014 protect the shoulders",
+          "exercises": [
+            {
+              "name": "Prone cobra / Y-T-W raises",
+              "sets": "1 \u00d7 10 each position",
+              "note": "Bodyweight or very light",
+              "tip": "Lie face down. Lift arms into Y, T, and W shapes slowly. Lower trap and rear delt work that counteracts the internal rotation dominance of climbing. Do this every session."
+            },
+            {
+              "name": "Doorframe chest opener",
+              "sets": "1 \u00d7 30 sec each side",
+              "note": "",
+              "tip": "Place forearm on doorframe at 90\u00b0, gently rotate away. Opens the chest and anterior shoulder. Climbers tend to get very tight here over time."
+            }
+          ]
+        }
+      ],
+      "progression": "On hangs, increase hold time to 20 seconds before adding weight. For crimp and pinch, add load using a weight belt or holding a DB between feet \u2014 but only when current holds feel easy and pain-free. Finger injuries are slow to heal; err on the side of caution always."
+    },
+    {
+      "id": "heavy-bag-cardio",
+      "name": "Heavy Bag Cardio",
+      "type": "cardio",
+      "typeLabel": "Cardio / heavy bag",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "rest": "No rest \u2014 flow through",
+          "note": "3\u20134 minutes \u2014 get the heart rate and shoulders warm",
+          "exercises": [
+            {
+              "name": "Jumping jacks",
+              "sets": "1 \u00d7 30",
+              "note": "",
+              "tip": "Easy pace. Just warming up."
+            },
+            {
+              "name": "Arm circles + shadowboxing",
+              "sets": "1 \u00d7 60 sec",
+              "note": "No bag \u2014 just movement",
+              "tip": "Big arm circles forward and back, then loose shadowboxing. Get the shoulders mobile and the footwork pattern going before contact."
+            },
+            {
+              "name": "Resistance band jabs \u2014 light",
+              "sets": "1 \u00d7 15 per arm",
+              "note": "",
+              "tip": "Activate the shoulders before the rounds start. Light band, easy pace."
+            }
+          ]
+        },
+        {
+          "title": "Block 1 \u2014 Bag rounds (conditioning)",
+          "rest": "60s rest between rounds \u2014 keep it tight",
+          "note": "5 rounds \u00d7 2 minutes \u2014 this is the workout, push the pace",
+          "exercises": [
+            {
+              "name": "Round 1 \u2014 Jab / cross focus",
+              "sets": "2 min continuous",
+              "note": "Stay light on your feet",
+              "tip": "Jab-cross, jab-cross. Rotate through the hips. Keep hands up between combos. Focus on rhythm and breathing \u2014 find a sustainable pace you can hold."
+            },
+            {
+              "name": "Round 2 \u2014 Combination work",
+              "sets": "2 min continuous",
+              "note": "Mix in hooks and uppercuts",
+              "tip": "Jab-cross-hook, jab-cross-uppercut. Change the rhythm. Move around the bag \u2014 don't plant your feet."
+            },
+            {
+              "name": "Round 3 \u2014 Power round",
+              "sets": "2 min continuous",
+              "note": "Harder shots, fewer combos",
+              "tip": "Load up. Fewer but harder combinations. Generate power from the legs and core \u2014 not just the arms. Breathe out on every shot."
+            },
+            {
+              "name": "Round 4 \u2014 Body shot focus",
+              "sets": "2 min continuous",
+              "note": "Bend the knees to get low",
+              "tip": "Work the body of the bag. Bend knees to drop level \u2014 don't lean over at the waist. Short compact shots. Change levels constantly."
+            },
+            {
+              "name": "Round 5 \u2014 All out",
+              "sets": "2 min continuous",
+              "note": "Everything you have left",
+              "tip": "Last round. Mix everything \u2014 jabs, crosses, hooks, body shots. No saving anything. Leave it all on the bag."
+            }
+          ]
+        },
+        {
+          "title": "Block 2 \u2014 Active rest between rounds",
+          "rest": "This IS the rest \u2014 do these during your 60s",
+          "note": "Pick one per rest period and rotate through them",
+          "exercises": [
+            {
+              "name": "Resistance band pull-apart",
+              "sets": "15\u201320 reps during rest",
+              "note": "",
+              "tip": "Active recovery for the pushing muscles. Keeps the shoulders balanced between rounds."
+            },
+            {
+              "name": "Squat to stand",
+              "sets": "5\u20138 slow reps during rest",
+              "note": "",
+              "tip": "Hinge down, grab toes, drop hips into squat, stand. Keeps the hips and hamstrings mobile during the rest period."
+            }
+          ]
+        },
+        {
+          "title": "Cool-down",
+          "rest": "No rest",
+          "note": "Done once",
+          "exercises": [
+            {
+              "name": "Shoulder cross-body stretch",
+              "sets": "1 \u00d7 30 sec per side",
+              "note": "",
+              "tip": "Pull each arm across the chest. Rear delts and rotator cuff take a beating in bag work."
+            },
+            {
+              "name": "Hip flexor stretch",
+              "sets": "1 \u00d7 30 sec per side",
+              "note": "Low lunge",
+              "tip": "All that hip rotation tightens the hip flexors. Low lunge, breathe into it."
+            },
+            {
+              "name": "Wrist and forearm stretch",
+              "sets": "1 \u00d7 20 sec each direction",
+              "note": "",
+              "tip": "Extend arm, pull fingers back with other hand, then press down. Forearms fatigue a lot from bag work."
+            }
+          ]
+        }
+      ],
+      "progression": "When 5 rounds of 2 minutes feels manageable, increase to 3-minute rounds. Then add a 6th round before increasing length again. Track how your heart rate recovers during the 60s rest \u2014 when it drops quickly you're getting fitter."
+    },
+    {
+      "id": "mobility-recovery",
+      "name": "Mobility & Recovery",
+      "type": "lower",
+      "typeLabel": "Mobility / recovery",
+      "blocks": [
+        {
+          "title": "Block 1 \u2014 Thoracic & shoulder",
+          "rest": "No rest \u2014 slow flow",
+          "note": "2 rounds \u2014 upper body mobility first",
+          "exercises": [
+            {
+              "name": "Cat-cow",
+              "sets": "2 \u00d7 10 slow breaths",
+              "note": "",
+              "tip": "On all fours. Inhale to arch (cow), exhale to round (cat). Move with the breath. Wake up the whole spine."
+            },
+            {
+              "name": "Thread the needle",
+              "sets": "2 \u00d7 8 per side",
+              "note": "",
+              "tip": "From all fours, slide one arm under the body, rotating through the thoracic spine. Follow the hand with your eyes. Opens the mid-back and rear shoulder."
+            },
+            {
+              "name": "Prone cobra / Y-T-W raises",
+              "sets": "2 \u00d7 8 each position",
+              "note": "Bodyweight",
+              "tip": "Face down, lift arms into Y, T, and W. Lower traps and rear delts. Great for posture reset after sitting or pushing heavy."
+            },
+            {
+              "name": "Doorframe chest opener",
+              "sets": "2 \u00d7 30 sec per side",
+              "note": "",
+              "tip": "Forearm on doorframe at 90\u00b0, gently rotate away. Breathe into the stretch. Opens the anterior shoulder and chest."
+            }
+          ]
+        },
+        {
+          "title": "Block 2 \u2014 Hip & lower body",
+          "rest": "No rest \u2014 slow flow",
+          "note": "2 rounds",
+          "exercises": [
+            {
+              "name": "90-90 hip stretch",
+              "sets": "2 \u00d7 60 sec per side",
+              "note": "",
+              "tip": "Sit with both legs bent at 90\u00b0 \u2014 one in front, one to the side. Sit tall on the front hip. Alternate which leg is forward. Comprehensive hip rotation work."
+            },
+            {
+              "name": "Pigeon pose",
+              "sets": "2 \u00d7 60 sec per side",
+              "note": "",
+              "tip": "Front shin roughly parallel to the mat. Fold forward to deepen. Breathe steadily \u2014 don't fight the tightness, breathe into it."
+            },
+            {
+              "name": "Couch stretch",
+              "sets": "2 \u00d7 45 sec per side",
+              "note": "Rear foot elevated on bench",
+              "tip": "Kneeling lunge with rear foot elevated on the bench behind you. Drives deep into the hip flexor and quad. One of the best stretches for people who sit a lot."
+            },
+            {
+              "name": "Supine figure-four",
+              "sets": "2 \u00d7 45 sec per side",
+              "note": "",
+              "tip": "Lie on back, cross one ankle over the opposite knee. Pull the bottom leg toward chest. Gentle glute and piriformis stretch."
+            }
+          ]
+        },
+        {
+          "title": "Block 3 \u2014 Spine & finish",
+          "rest": "No rest",
+          "note": "Done once \u2014 decompress and close",
+          "exercises": [
+            {
+              "name": "Supine spinal twist",
+              "sets": "1 \u00d7 45 sec per side",
+              "note": "",
+              "tip": "Lie on back, pull one knee across the body. Opposite arm extended. Breathe into the rotation. Keep both shoulders on the floor."
+            },
+            {
+              "name": "Legs up the wall",
+              "sets": "1 \u00d7 2\u20133 min",
+              "note": "",
+              "tip": "Lie near a wall, legs straight up. Lets the lower back decompress and the nervous system calm down. Great at the end of a hard training week."
+            },
+            {
+              "name": "Yoga flow",
+              "sets": "5 min",
+              "note": "Close the session",
+              "tip": "Your practice. Child's pose, down dog, whatever feels right. This session earns a real finish."
+            }
+          ]
+        }
+      ],
+      "progression": "This session is about quality of movement and feeling better. Progression is getting deeper into positions and breathing more calmly. Use it after hard training days or any time the body feels beat up."
+    },
+    {
+      "id": "grip-carry",
+      "name": "Grip & Carry",
+      "type": "upper",
+      "typeLabel": "Grip / carry / upper",
+      "blocks": [
+        {
+          "title": "Block 1 \u2014 Hang & grip (straight sets)",
+          "rest": "90s between sets \u2014 grip recovery",
+          "note": "3 sets \u2014 finger and forearm strength foundation",
+          "exercises": [
+            {
+              "name": "Dead hang",
+              "sets": "3 \u00d7 max hold",
+              "note": "Hangboard or pull-up bar",
+              "tip": "Shoulders engaged \u2014 don't hang passively, actively pull the shoulder blades down and back. Build up to 60 second holds. Decompresses the spine and builds grip endurance."
+            },
+            {
+              "name": "Pinch hang",
+              "sets": "3 \u00d7 15 sec",
+              "note": "Hangboard or pinch a weight plate",
+              "tip": "Thumb opposing fingers, squeeze actively. Rest the full 90 seconds \u2014 grip strength fades fast and partial recovery compounds fatigue."
+            }
+          ]
+        },
+        {
+          "title": "Block 2 \u2014 Carry circuit",
+          "rest": "60s between rounds",
+          "note": "3 rounds \u2014 varied carry patterns, full body demand",
+          "exercises": [
+            {
+              "name": "Farmer carry",
+              "sets": "3 \u00d7 40 steps",
+              "note": "Heaviest DBs available",
+              "tip": "Stand tall, shoulders packed back and down. Don't let the weight pull you sideways. Walk with purpose \u2014 this isn't a stroll."
+            },
+            {
+              "name": "Suitcase carry",
+              "sets": "3 \u00d7 30 steps per side",
+              "note": "One heavy DB",
+              "tip": "Single hand carry. Core resists the lateral tilt the whole time. Switch hands each round. Harder than a farmer carry \u2014 the asymmetry is the point."
+            },
+            {
+              "name": "Overhead carry",
+              "sets": "3 \u00d7 20 steps per side",
+              "note": "One DB pressed overhead",
+              "tip": "Press DB overhead, lock it out, walk. Shoulder packed, core braced, ribs down. Don't let the arm drift forward. Builds shoulder stability under load."
+            }
+          ]
+        },
+        {
+          "title": "Block 3 \u2014 Forearm & wrist finisher",
+          "rest": "45s between sets",
+          "note": "2 rounds \u2014 finish the forearms off",
+          "exercises": [
+            {
+              "name": "DB wrist curl",
+              "sets": "2 \u00d7 15",
+              "note": "Forearm resting on bench, palm up",
+              "tip": "Full range \u2014 let the wrist extend at the bottom, curl up fully. Light DB. Direct forearm flexor work."
+            },
+            {
+              "name": "DB reverse wrist curl",
+              "sets": "2 \u00d7 15",
+              "note": "Palm facing down",
+              "tip": "Wrist extensors \u2014 the muscles on top of the forearm. Often neglected. Balances the flexor work and protects the elbow."
+            },
+            {
+              "name": "Plate pinch hold",
+              "sets": "2 \u00d7 30 sec",
+              "note": "Pinch two 10\u201325 lb plates together, smooth sides out",
+              "tip": "Hold two plates together by the smooth sides. No lip to grip. Pure pinch strength. Drop when grip fails \u2014 don't grind through with bad form."
+            }
+          ]
+        }
+      ],
+      "progression": "On dead hangs, build to 60 seconds before adding load. On carries, increase distance before increasing weight. This session directly transfers to climbing, deadlifts, and any heavy pulling work."
+    },
+    {
+      "id": "pushup-progression",
+      "name": "Push-up Progression",
+      "type": "upper",
+      "typeLabel": "Upper body / push-ups",
+      "blocks": [
+        {
+          "title": "Block 1 \u2014 Foundation (straight sets)",
+          "rest": "75s between sets",
+          "note": "3 sets \u2014 establish the base before advancing",
+          "exercises": [
+            {
+              "name": "Standard push-up",
+              "sets": "3 \u00d7 max clean reps",
+              "note": "Stop 2 reps before form breaks",
+              "tip": "Body in a straight line, elbows at 45\u00b0. Full range \u2014 chest touches the floor. This is your benchmark. Note the rep count each session."
+            }
+          ]
+        },
+        {
+          "title": "Block 2 \u2014 Variation circuit",
+          "rest": "60s between rounds",
+          "note": "2 rounds \u2014 hit the muscle from different angles",
+          "exercises": [
+            {
+              "name": "Wide-grip push-up",
+              "sets": "2 \u00d7 10\u201312",
+              "note": "Hands wider than shoulder width",
+              "tip": "More chest emphasis than standard. Keep elbows at 45\u00b0 \u2014 don't let them flare straight out."
+            },
+            {
+              "name": "Diamond push-up",
+              "sets": "2 \u00d7 8\u201310",
+              "note": "Hands together forming a diamond",
+              "tip": "Elbows track back alongside the torso. Serious tricep and inner chest work. Harder than it looks \u2014 scale reps down if needed."
+            },
+            {
+              "name": "Decline push-up",
+              "sets": "2 \u00d7 10",
+              "note": "Feet elevated on bench",
+              "tip": "Feet on bench, hands on floor. Shifts the load to upper chest and anterior deltoids. Keep the core tight \u2014 don't let hips sag."
+            }
+          ]
+        },
+        {
+          "title": "Block 3 \u2014 Power & finisher circuit",
+          "rest": "75s between rounds",
+          "note": "2 rounds \u2014 explosive work then burn out",
+          "exercises": [
+            {
+              "name": "Plyometric push-up from bench",
+              "sets": "2 \u00d7 6\u20138",
+              "note": "Hands on bench, explode off surface",
+              "tip": "Lower to the bench, explode up so hands leave the surface. Land soft. Builds upper body power. Rest more if needed \u2014 quality over quantity."
+            },
+            {
+              "name": "Archer push-up",
+              "sets": "2 \u00d7 6 per side",
+              "note": "Wide hands, shift weight to one side",
+              "tip": "From a wide push-up position, shift weight to one arm while the other extends straight. The working arm does a full push-up, the straight arm assists. Bridges standard and one-arm push-ups."
+            },
+            {
+              "name": "Push-up to downward dog",
+              "sets": "2 \u00d7 8",
+              "note": "",
+              "tip": "Push-up, then shift hips up into downward dog. Breathe, then come back down. Combines strength with a full-body stretch. Good finisher \u2014 slows the pace down."
+            }
+          ]
+        }
+      ],
+      "progression": "Track your Block 1 rep count every session. When you can do 20+ clean standard push-ups, make Block 1 your archer or plyometric variation. The goal is to always be challenged in the first block."
+    },
+    {
+      "id": "full-body-db",
+      "name": "Full Body Strength",
+      "type": "lower",
+      "typeLabel": "Full body / DB only",
+      "blocks": [
+        {
+          "title": "Block 1 \u2014 Heavy compound (straight sets)",
+          "rest": "90s between sets",
+          "note": "3 sets \u2014 one lower, one upper, real load",
+          "exercises": [
+            {
+              "name": "Bulgarian split squat",
+              "sets": "3 \u00d7 8 per leg",
+              "note": "DBs in both hands \u2014 heaviest you can control",
+              "tip": "Rear foot on bench. Front shin vertical. Lower 3 seconds. This is the hardest movement of the day \u2014 do it fresh."
+            },
+            {
+              "name": "Single-arm DB row",
+              "sets": "3 \u00d7 10 per side",
+              "note": "Heaviest DB",
+              "tip": "Full protraction at the bottom, full retraction at the top. No momentum. Pair with the split squat for active rest between legs."
+            }
+          ]
+        },
+        {
+          "title": "Block 2 \u2014 Push & hinge circuit",
+          "rest": "75s between rounds",
+          "note": "2 rounds",
+          "exercises": [
+            {
+              "name": "DB bench press",
+              "sets": "2 \u00d7 10",
+              "note": "Flat or incline",
+              "tip": "Full ROM. Control the descent. Pick flat or incline and stick with it for the session."
+            },
+            {
+              "name": "Single-leg RDL",
+              "sets": "2 \u00d7 8 per leg",
+              "note": "DBs in both hands",
+              "tip": "Hinge until you feel a deep hamstring pull. Don't chase depth with a rounded back \u2014 the stretch is the goal."
+            },
+            {
+              "name": "Seated DB overhead press",
+              "sets": "2 \u00d7 10",
+              "note": "",
+              "tip": "Seated, core braced. Full lockout overhead. Don't flare the ribs."
+            }
+          ]
+        },
+        {
+          "title": "Block 3 \u2014 Accessory & core circuit",
+          "rest": "60s between rounds",
+          "note": "2 rounds",
+          "exercises": [
+            {
+              "name": "DB lateral raise",
+              "sets": "2 \u00d7 12",
+              "note": "",
+              "tip": "Lead with elbows. Slow on the way down."
+            },
+            {
+              "name": "Farmer carry",
+              "sets": "2 \u00d7 40 steps",
+              "note": "Heaviest DBs",
+              "tip": "Stand tall. Don't let the weight pull you. Core braced the whole time."
+            },
+            {
+              "name": "Dead bug",
+              "sets": "2 \u00d7 8 per side",
+              "note": "",
+              "tip": "Lower back into the floor throughout. Exhale on every rep. Slow and deliberate."
+            }
+          ]
+        }
+      ],
+      "progression": "This is a complete strength session with no barbell required. When Bulgarian split squats and rows feel strong at your current weight, add load. The goal is progressive overload on the Block 1 movements."
+    },
+    {
+      "id": "active-recovery",
+      "name": "Active Recovery",
+      "type": "lower",
+      "typeLabel": "Recovery / PT",
+      "blocks": [
+        {
+          "title": "Block 1 \u2014 Foundation stability",
+          "rest": "Minimal \u2014 slow deliberate pace",
+          "note": "2 rounds \u2014 PT-style, quality over everything",
+          "exercises": [
+            {
+              "name": "Bird-dog",
+              "sets": "2 \u00d7 10 per side",
+              "note": "Hold 3 seconds",
+              "tip": "On all fours. Opposite arm and leg. Hips perfectly level. Hold at the top. Breathe through the hold."
+            },
+            {
+              "name": "Dead bug",
+              "sets": "2 \u00d7 8 per side",
+              "note": "Slow \u2014 exhale every rep",
+              "tip": "Lower back into the floor the whole time. If it lifts, reduce range of motion. This is harder than it looks done correctly."
+            },
+            {
+              "name": "Clam shell",
+              "sets": "2 \u00d7 15 per side",
+              "note": "Band above knees",
+              "tip": "Hips stacked. Open top knee against band, hold 1 second. Don't rock the pelvis back."
+            },
+            {
+              "name": "Glute bridge",
+              "sets": "2 \u00d7 15",
+              "note": "Bodyweight",
+              "tip": "Drive through heels. Full squeeze at the top, hold 1 second. Low intensity but effective \u2014 activates glutes without loading the spine."
+            }
+          ]
+        },
+        {
+          "title": "Block 2 \u2014 Shoulder & posture",
+          "rest": "Minimal",
+          "note": "2 rounds \u2014 shoulder health and posture reset",
+          "exercises": [
+            {
+              "name": "Resistance band pull-apart",
+              "sets": "2 \u00d7 20",
+              "note": "",
+              "tip": "Arms straight. Pull to full stretch. Slow return. Rear delts and upper back. Do this on every recovery day."
+            },
+            {
+              "name": "Prone cobra / Y-T-W raises",
+              "sets": "2 \u00d7 10 each position",
+              "note": "Bodyweight",
+              "tip": "Face down. Lift into Y, T, W positions. Lower traps and rear delts. Counteracts all the pushing and forward posture of daily life."
+            },
+            {
+              "name": "Face pull (band)",
+              "sets": "2 \u00d7 15",
+              "note": "Band at face height",
+              "tip": "Elbows high and wide, hands to ears. Rotator cuff health. Do this often \u2014 it pays compound interest over time."
+            }
+          ]
+        },
+        {
+          "title": "Finish \u2014 Yoga flow",
+          "rest": "No rest \u2014 flow at your own pace",
+          "note": "10 minutes minimum",
+          "exercises": [
+            {
+              "name": "Yoga flow",
+              "sets": "10+ min",
+              "note": "Full body \u2014 your practice",
+              "tip": "Cat-cow, down dog, pigeon, supine twist, savasana. This is the main event of a recovery day. Don't rush it."
+            }
+          ]
+        }
+      ],
+      "progression": "Recovery sessions don't progress \u2014 they maintain. Use this any time you feel beat up, after a hard training week, or on a day when motivation is low but moving feels better than not moving."
+    },
+    {
+      "id": "barbell-intro",
+      "name": "Barbell Day",
+      "type": "upper",
+      "typeLabel": "Barbell / full body",
+      "blocks": [
+        {
+          "title": "Block 1 \u2014 Hinge & pull (straight sets)",
+          "rest": "90s between sets",
+          "note": "3 sets \u2014 barbell from the floor, no rack needed",
+          "exercises": [
+            {
+              "name": "Barbell Romanian deadlift",
+              "sets": "3 \u00d7 10",
+              "note": "~65 lbs \u2014 both hands, overhand grip",
+              "tip": "Hinge at the hip, soft knee, bar stays close to the legs. Feel the hamstring stretch before driving hips forward. The bar path should almost brush your shins. This weight is great for building the pattern."
+            },
+            {
+              "name": "Bent-over barbell row",
+              "sets": "3 \u00d7 10",
+              "note": "~65 lbs \u2014 hinge to 45\u00b0, pull to lower chest",
+              "tip": "Hinge forward until torso is roughly 45\u00b0. Pull the bar to your lower chest, elbows back. Keep the back flat \u2014 don't round to get the bar up. Rest the bar on the floor between sets if needed."
+            }
+          ]
+        },
+        {
+          "title": "Block 2 \u2014 Press & squat circuit",
+          "rest": "90s between rounds",
+          "note": "2 rounds \u2014 clean from the floor for the press",
+          "exercises": [
+            {
+              "name": "Barbell overhead press",
+              "sets": "2 \u00d7 8",
+              "note": "~65 lbs \u2014 clean to shoulders first",
+              "tip": "From the floor, deadlift the bar up, then clean it to shoulder height (bar rests on the front of the shoulders). Press overhead to full lockout. Lower controlled. The clean is part of the skill \u2014 practice it."
+            },
+            {
+              "name": "Barbell front squat",
+              "sets": "2 \u00d7 8",
+              "note": "~65 lbs \u2014 bar on front of shoulders",
+              "tip": "Bar rests on the front deltoids, elbows high and forward. Upright torso \u2014 this is more demanding on the upper back than a back squat. If wrists are uncomfortable, cross-arm grip is fine. Sit straight down."
+            },
+            {
+              "name": "Barbell hip thrust",
+              "sets": "2 \u00d7 12",
+              "note": "Upper back on bench, bar across hips",
+              "tip": "Roll the bar into position over your hips, pad it if needed. Drive through heels, full glute squeeze at the top. 65 lbs is a solid load here \u2014 you'll feel it."
+            }
+          ]
+        },
+        {
+          "title": "Block 3 \u2014 Accessory circuit",
+          "rest": "60s between rounds",
+          "note": "2 rounds \u2014 lighter, skill and pump work",
+          "exercises": [
+            {
+              "name": "Barbell curl",
+              "sets": "2 \u00d7 12",
+              "note": "~65 lbs \u2014 use just the bar if needed",
+              "tip": "Standard supinated curl. Don't swing. The bar weight alone may be enough \u2014 straight bar curl is harder on the wrists than DB curls. Adjust grip width if uncomfortable."
+            },
+            {
+              "name": "Barbell skull crusher",
+              "sets": "2 \u00d7 10",
+              "note": "Lying on bench, lower to forehead",
+              "tip": "Upper arms vertical, lower the bar toward your forehead or just behind. Slow and controlled. 65 lbs may be heavy here \u2014 if so, use just the bar to learn the movement first."
+            }
+          ]
+        }
+      ],
+      "progression": "Get comfortable with the movement patterns before adding load. Since you don't have clips, keep bilateral movements and controlled tempos \u2014 no explosive or tilting movements. When the RDL and row feel solid for 3 \u00d7 10, that's when to look for a pair of 10s to add."
     }
   ]
 }
