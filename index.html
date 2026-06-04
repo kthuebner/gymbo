@@ -595,17 +595,34 @@ function doLog(id,type,u){
 function populateArchive(u){
   var sel=document.getElementById(u+'ArchiveSelect');
   while(sel.options.length>1)sel.remove(1);
-  users[u].archived.forEach(function(w){
-    var opt=document.createElement('option');
-    opt.value=w.id;opt.textContent=w.name+' ('+w.typeLabel+')';
-    sel.appendChild(opt);
-  });
-  if(users[u].archived.length===0){
-    var opt=document.createElement('option');opt.disabled=true;opt.textContent='No archived workouts yet';sel.appendChild(opt);
+  var kevinList=users.kevin.archived;
+  var audraList=users.audra.archived;
+  // Audra's tab: show her workouts first (if any), then all of Kevin's
+  if(u==='audra'&&audraList.length>0){
+    var grpA=document.createElement('optgroup');grpA.label="Audra's workouts";
+    audraList.forEach(function(w){var opt=document.createElement('option');opt.value=w.id+'||audra';opt.textContent=w.name+' ('+w.typeLabel+')';grpA.appendChild(opt);});
+    sel.appendChild(grpA);
+    var grpK=document.createElement('optgroup');grpK.label="Kevin's workouts";
+    kevinList.forEach(function(w){var opt=document.createElement('option');opt.value=w.id+'||kevin';opt.textContent=w.name+' ('+w.typeLabel+')';grpK.appendChild(opt);});
+    sel.appendChild(grpK);
+  } else {
+    // Kevin's tab or Audra with no personal archived: show Kevin's workouts flat
+    if(kevinList.length===0){
+      var opt=document.createElement('option');opt.disabled=true;opt.textContent='No archived workouts yet';sel.appendChild(opt);
+      return;
+    }
+    kevinList.forEach(function(w){
+      var opt=document.createElement('option');
+      opt.value=w.id+'||kevin';
+      opt.textContent=w.name+' ('+w.typeLabel+')';
+      sel.appendChild(opt);
+    });
   }
 }
-function openArchiveWorkout(u,id){
-  var w=users[u].archived.find(function(x){return x.id===id;});
+function openArchiveWorkout(u,val){
+  var parts=val.split('||');var id=parts[0];var src=parts.length>1?parts[1]:'kevin';
+  var pool=src==='audra'?users.audra.archived:users.kevin.archived;
+  var w=pool.find(function(x){return x.id===id;});
   var panel=document.getElementById(u+'ArchivePanel');
   if(!w){panel.style.display='none';panel.innerHTML='';return;}
   renderWorkoutPanel(w,u,panel,true);
@@ -721,8 +738,8 @@ document.addEventListener('DOMContentLoaded',function(){
   /* Archive selects */
   ['kevin','audra'].forEach(function(u){
     document.getElementById(u+'ArchiveSelect').addEventListener('change',function(){
-      var id=this.value;
-      if(id)openArchiveWorkout(u,id);
+      var val=this.value;
+      if(val)openArchiveWorkout(u,val);
       else{var p=document.getElementById(u+'ArchivePanel');p.style.display='none';p.innerHTML='';}
     });
   });
@@ -761,7 +778,10 @@ document.addEventListener('DOMContentLoaded',function(){
       .then(function(data){
         users[u].workouts=Array.isArray(data)?data:(data.active||[]);
         users[u].archived=Array.isArray(data)?[]:(data.archived||[]);
-        renderCards(u);populateArchive(u);
+        renderCards(u);
+        // repopulate both dropdowns so Audra sees Kevin's workouts once kevin loads
+        populateArchive('kevin');
+        populateArchive('audra');
       })
       .catch(function(){users[u].workouts=[];users[u].archived=[];renderCards(u);});
   }
