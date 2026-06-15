@@ -52,8 +52,10 @@ body { background:var(--bg); color:var(--text); font-family:var(--ui); min-heigh
 .cal-dow { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; margin-bottom:4px; }
 .cal-dow span { font-family:var(--mono); font-size:10px; color:var(--dim); text-align:center; }
 .cal-days { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; width:100%; }
-.cal-day { position:relative; width:100%; padding-bottom:100%; border-radius:5px; border:1px solid transparent; cursor:pointer; transition:all .12s; user-select:none; -webkit-tap-highlight-color:transparent; font-family:var(--mono); font-size:11px; color:#bbb; }
-.cal-day::after { content:attr(data-day); position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+.cal-day { position:relative; width:100%; padding-bottom:100%; border-radius:5px; border:1px solid transparent; cursor:pointer; transition:all .12s; user-select:none; -webkit-tap-highlight-color:transparent; font-family:var(--mono); color:#bbb; }
+.cal-day-inner { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; }
+.cal-day-num { font-size:10px; line-height:1; }
+.cal-day-abbr { font-size:7px; letter-spacing:.03em; opacity:.9; line-height:1; }
 .cal-day:hover:not(.empty) { border-color:var(--border2); color:#fff; }
 .cal-day.today { border:2px solid var(--accent); color:#fff; background:rgba(255,255,255,.05); box-shadow:inset 0 0 0 1px var(--accent-dim); }
 .cal-day.empty { cursor:default; pointer-events:none; color:#333; }
@@ -189,6 +191,20 @@ body { background:var(--bg); color:var(--text); font-family:var(--ui); min-heigh
 .video-title { font-size:13px; font-weight:500; color:var(--text); margin-bottom:3px; line-height:1.3; }
 .video-desc { font-size:11px; color:var(--muted); line-height:1.4; }
 
+/* ── Suggested next banner ── */
+.nudge-banner {
+  background:var(--surface); border:1px solid var(--border);
+  border-left:3px solid var(--accent);
+  border-radius:var(--radius); padding:10px 14px;
+  margin-bottom:12px; display:flex; align-items:center;
+  justify-content:space-between; gap:10px;
+}
+.nudge-label { font-family:var(--mono); font-size:8px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); margin-bottom:3px; }
+.nudge-workout { font-size:14px; font-weight:600; color:var(--text); }
+.nudge-sub { font-family:var(--mono); font-size:9px; color:var(--dim); margin-top:2px; }
+.nudge-dismiss { background:none; border:none; color:var(--dim); font-size:16px; cursor:pointer; padding:4px; line-height:1; flex-shrink:0; -webkit-tap-highlight-color:transparent; }
+.nudge-banner.hidden { display:none; }
+
 /* ── Toast ── */
 .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(60px); background:var(--raised); border:1px solid var(--border2); border-radius:8px; padding:11px 20px; font-family:var(--mono); font-size:12px; color:var(--text); opacity:0; transition:all .3s; pointer-events:none; white-space:nowrap; z-index:999; }
 .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
@@ -255,6 +271,14 @@ body { background:var(--bg); color:var(--text); font-family:var(--ui); min-heigh
   <select class="archive-select" id="kevinArchiveSelect"><option value="">-- Archived workouts --</option></select>
   <div class="wo-open" id="kevinArchivePanel" style="margin-bottom:14px"></div>
   <span class="slabel" style="margin-bottom:10px">Workouts</span>
+  <div class="nudge-banner hidden" id="kevinNudge">
+    <div>
+      <div class="nudge-label">Suggested today</div>
+      <div class="nudge-workout" id="kevinNudgeWorkout"></div>
+      <div class="nudge-sub" id="kevinNudgeSub"></div>
+    </div>
+    <button class="nudge-dismiss" id="kevinNudgeDismiss">&#x2715;</button>
+  </div>
   <div class="wo-grid" id="kevinWoGrid"></div>
   <div class="wo-open" id="kevinWoOpen"></div>
 </div>
@@ -361,6 +385,31 @@ var ACT = {
 var MO  = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 var MOS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
+/* Workout ID → abbreviation */
+var ABBREV = {
+  'upper-push':'PP', 'upper-pull':'PL',
+  'lower-squat':'SQ', 'lower-hinge':'HI',
+  'quick-legs':'QL', 'core-back-pt':'CB',
+  'heavy-bag':'HB', 'heavy-bag-cardio':'HC',
+  'climbing-prep':'CL', 'mobility-recovery':'MR',
+  'grip-carry':'GC', 'pushup-progression':'PU',
+  'full-body-db':'FB', 'active-recovery':'AR',
+  'barbell-intro':'BB',
+  /* quick-log type fallbacks */
+  'upper':'UP', 'lower':'LO', 'climb':'CL',
+  'cardio':'CA', 'yoga':'YO', 'walk':'WK'
+};
+
+/* Kevin's suggested rotation: Push→Squat→Yoga/Rest→Pull→Hinge→Walk/Other */
+var ROTATION = [
+  {id:'upper-push', label:'Push Day'},
+  {id:'lower-squat', label:'Squat Day'},
+  {id:'yoga', label:'Yoga / Rest'},
+  {id:'upper-pull', label:'Pull Day'},
+  {id:'lower-hinge', label:'Hinge Day'},
+  {id:'walk', label:'Walk / Other'}
+];
+
 /* ── State ── */
 var users = {
   kevin: {logsKey:'kevin_wt_logs',lastKey:'kevin_wt_last',calY:new Date().getFullYear(),calM:new Date().getMonth(),workouts:[],archived:[],openId:null},
@@ -377,6 +426,8 @@ function setLogs(u,o){localStorage.setItem(users[u].logsKey,JSON.stringify(o));}
 function setLast(u,o){localStorage.setItem(users[u].lastKey,JSON.stringify(o));}
 function getExtras(u,key){try{var e=JSON.parse(localStorage.getItem(u+'_extras')||'{}');return e[key]||{};}catch(ex){return{};}}
 function setExtras(u,key,obj){try{var all=JSON.parse(localStorage.getItem(u+'_extras')||'{}');if(obj.med||obj.jour){all[key]=obj;}else{delete all[key];}localStorage.setItem(u+'_extras',JSON.stringify(all));}catch(ex){}}
+function getWorkoutId(u,key){try{var m=JSON.parse(localStorage.getItem(u+'_wids')||'{}');return m[key]||null;}catch(e){return null;}}
+function saveWorkoutId(u,key,wid){try{var m=JSON.parse(localStorage.getItem(u+'_wids')||'{}');m[key]=wid;localStorage.setItem(u+'_wids',JSON.stringify(m));}catch(e){}}
 
 /* ── Dates ── */
 function p2(n){return ('0'+n).slice(-2);}
@@ -407,10 +458,25 @@ function renderCal(u){
   for(var d=1;d<=days;d++){
     var key=mkKey(s.calY,s.calM,d);
     var type=logs[key]||null;
+    var wid=getWorkoutId(u,key);
+    var abbr=wid?ABBREV[wid]:(type?ABBREV[type]:'');
     var el=document.createElement('div');
     el.className='cal-day'+(type&&ACT[type]?' '+ACT[type].cls:'')+(key===today?' today':'');
-    el.setAttribute('data-day',d);
-    if(type&&ACT[type]) el.title=ACT[type].label;
+    if(type&&ACT[type]) el.title=(ACT[type].label+(wid&&users[u].workouts.concat(users[u].archived||[]).find(function(x){return x.id===wid;})?(' — '+(users[u].workouts.concat(users[u].archived||[]).find(function(x){return x.id===wid;})||{name:''}).name):''));
+    /* inner structure: number top, abbrev below */
+    var inner=document.createElement('div');
+    inner.className='cal-day-inner';
+    var numEl=document.createElement('div');
+    numEl.className='cal-day-num';
+    numEl.textContent=d;
+    inner.appendChild(numEl);
+    if(abbr){
+      var abbrEl=document.createElement('div');
+      abbrEl.className='cal-day-abbr';
+      abbrEl.textContent=abbr;
+      inner.appendChild(abbrEl);
+    }
+    el.appendChild(inner);
     var ex=getExtras(u,key);
     if(ex.med||ex.jour){
       var corner=document.createElement('div');
@@ -470,7 +536,9 @@ function openDayPicker(key,u){
     btn.addEventListener('click',function(){
       var t=btn.getAttribute('data-type');var usr=btn.getAttribute('data-user');
       var l=getLogs(usr);l[key]=t;setLogs(usr,l);
+      saveWorkoutId(usr,key,t);
       closeDayPicker();renderCal(usr);
+      if(usr==='kevin')renderNudge();
       toast(ACT[t].label+' logged for '+label+'.');
     });
   });
@@ -587,7 +655,9 @@ function doLog(id,type,u){
   var key=todayKey();
   var logs=getLogs(u);logs[key]=type;setLogs(u,logs);
   var last=getLast(u);last[id]=key;setLast(u,last);
+  saveWorkoutId(u,key,id);
   renderCal(u);renderCards(u);
+  if(u==='kevin')renderNudge();
   toast('Workout logged \u2014 nice work.');
 }
 
@@ -704,6 +774,50 @@ function spinRandom(){
   },80);
 }
 
+/* ── Suggested next (Kevin only) ── */
+function renderNudge(){
+  var banner=document.getElementById('kevinNudge');
+  if(!banner)return;
+  // Find last logged day for Kevin
+  var logs=getLogs('kevin');
+  var keys=Object.keys(logs).sort().reverse();
+  var lastKey=keys[0]||null;
+  var lastType=lastKey?logs[lastKey]:null;
+  var lastWid=lastKey?getWorkoutId('kevin',lastKey):null;
+  var lastId=lastWid||lastType; // workout id or type
+  // Find position in rotation
+  var rotIdx=-1;
+  for(var i=0;i<ROTATION.length;i++){
+    if(ROTATION[i].id===lastId){rotIdx=i;break;}
+  }
+  // If not found in rotation, try matching by type
+  if(rotIdx===-1&&lastType){
+    for(var i=0;i<ROTATION.length;i++){
+      // match upper-push/upper-pull to 'upper', lower-squat/lower-hinge to 'lower'
+      var rid=ROTATION[i].id;
+      if((rid==='upper-push'||rid==='upper-pull')&&lastType==='upper'){rotIdx=i;break;}
+      if((rid==='lower-squat'||rid==='lower-hinge')&&lastType==='lower'){rotIdx=i;break;}
+      if(rid===lastType){rotIdx=i;break;}
+    }
+  }
+  if(rotIdx===-1){banner.classList.add('hidden');return;}
+  var nextIdx=(rotIdx+1)%ROTATION.length;
+  var next=ROTATION[nextIdx];
+  // Don't show if already logged today
+  var todayLogged=logs[todayKey()];
+  if(todayLogged){banner.classList.add('hidden');return;}
+  var lastDateStr=lastKey?niceDate(lastKey):'';
+  var lastWo=null;
+  if(lastWid){
+    var allWo=users.kevin.workouts.concat(users.kevin.archived);
+    lastWo=allWo.find(function(x){return x.id===lastWid;})||null;
+  }
+  document.getElementById('kevinNudgeWorkout').textContent=next.label;
+  document.getElementById('kevinNudgeSub').textContent=
+    'Last: '+(lastWo?lastWo.name:lastType||'unknown')+(lastDateStr?' on '+lastDateStr:'');
+  banner.classList.remove('hidden');
+}
+
 /* ── Boot ── */
 document.addEventListener('DOMContentLoaded',function(){
   var d=new Date();
@@ -712,9 +826,16 @@ document.addEventListener('DOMContentLoaded',function(){
   var dateStr=DN[d.getDay()]+' '+MN[d.getMonth()]+' '+d.getDate();
   ['kevinDate','audraDate','videoDate','randomDate'].forEach(function(id){document.getElementById(id).textContent=dateStr;});
 
+  /* Nudge */
+  var nudgeDismiss=document.getElementById('kevinNudgeDismiss');
+  if(nudgeDismiss){nudgeDismiss.addEventListener('click',function(){document.getElementById('kevinNudge').classList.add('hidden');});}
+
   /* Tabs */
   document.querySelectorAll('.tab-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){switchTab(btn.getAttribute('data-tab'));});
+    btn.addEventListener('click',function(){
+      switchTab(btn.getAttribute('data-tab'));
+      if(btn.getAttribute('data-tab')==='kevin')renderNudge();
+    });
   });
 
   /* Cal nav */
@@ -782,6 +903,7 @@ document.addEventListener('DOMContentLoaded',function(){
         // repopulate both dropdowns so Audra sees Kevin's workouts once kevin loads
         populateArchive('kevin');
         populateArchive('audra');
+        if(u==='kevin')renderNudge();
       })
       .catch(function(){users[u].workouts=[];users[u].archived=[];renderCards(u);});
   }
