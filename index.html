@@ -50,12 +50,12 @@ body { background:var(--bg); color:var(--text); font-family:var(--ui); min-heigh
 .cal-nav { background:none; border:none; color:var(--dim); font-size:20px; cursor:pointer; padding:0 8px; line-height:1; -webkit-tap-highlight-color:transparent; }
 .cal-nav:hover { color:var(--text); }
 .cal-dow { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; margin-bottom:4px; }
-.cal-dow span { font-family:var(--mono); font-size:10px; color:var(--dim); text-align:center; }
+.cal-dow span { font-family:var(--mono); font-size:11px; font-weight:600; color:#777; text-align:center; }
 .cal-days { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; width:100%; }
 .cal-day { position:relative; width:100%; padding-bottom:100%; border-radius:5px; border:1px solid transparent; cursor:pointer; transition:all .12s; user-select:none; -webkit-tap-highlight-color:transparent; font-family:var(--mono); color:#bbb; }
 .cal-day-inner { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; }
-.cal-day-num { font-size:10px; line-height:1; }
-.cal-day-abbr { font-size:7px; letter-spacing:.03em; opacity:.9; line-height:1; }
+.cal-day-num { font-size:12px; font-weight:600; line-height:1; }
+.cal-day-abbr { font-size:8px; letter-spacing:.03em; font-weight:700; opacity:.95; line-height:1; }
 .cal-day:hover:not(.empty) { border-color:var(--border2); color:#fff; }
 .cal-day.today { border:2px solid var(--accent); color:#fff; background:rgba(255,255,255,.05); box-shadow:inset 0 0 0 1px var(--accent-dim); }
 .cal-day.empty { cursor:default; pointer-events:none; color:#333; }
@@ -67,7 +67,7 @@ body { background:var(--bg); color:var(--text); font-family:var(--ui); min-heigh
 .cal-day.act-walk   { background:var(--c-walk);   color:#fff; border-color:var(--c-walk);   }
 .cal-day.today.act-upper,.cal-day.today.act-lower,.cal-day.today.act-climb,
 .cal-day.today.act-cardio,.cal-day.today.act-yoga,.cal-day.today.act-walk { box-shadow:0 0 0 2px #fff3; }
-.cal-extras { position:absolute; bottom:1px; right:2px; font-size:8px; line-height:1; display:flex; gap:1px; pointer-events:none; }
+.cal-extras { position:absolute; bottom:1px; right:1px; font-size:9px; line-height:1; display:flex; gap:0; pointer-events:none; }
 .streak-bar { margin-top:10px; padding-top:8px; border-top:1px solid var(--faint); display:flex; align-items:center; justify-content:space-between; }
 .streak-count { font-family:var(--mono); font-size:24px; font-weight:700; color:var(--accent); line-height:1; }
 .streak-label { font-family:var(--mono); font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); margin-top:2px; }
@@ -90,6 +90,8 @@ body { background:var(--bg); color:var(--text); font-family:var(--ui); min-heigh
 .dp-extra:active { opacity:.7; }
 .dp-extra.sel-med  { border-color:#4a9; color:#4a9; background:#0a1a12; }
 .dp-extra.sel-jour { border-color:#a84; color:#a84; background:#1a120a; }
+.dp-extra.sel-swim { border-color:#0ea; color:#0ea; background:#061a18; }
+.dp-extra.sel-morn { border-color:#f59e0b; color:#f59e0b; background:#1a130a; }
 .dp-clear { width:100%; padding:9px; background:none; border:1px solid var(--border); border-radius:8px; color:var(--dim); font-family:var(--mono); font-size:11px; cursor:pointer; letter-spacing:.05em; transition:all .15s; -webkit-tap-highlight-color:transparent; }
 
 /* ── Quick log ── */
@@ -425,7 +427,7 @@ function getLast(u)  {try{return JSON.parse(localStorage.getItem(users[u].lastKe
 function setLogs(u,o){localStorage.setItem(users[u].logsKey,JSON.stringify(o));}
 function setLast(u,o){localStorage.setItem(users[u].lastKey,JSON.stringify(o));}
 function getExtras(u,key){try{var e=JSON.parse(localStorage.getItem(u+'_extras')||'{}');return e[key]||{};}catch(ex){return{};}}
-function setExtras(u,key,obj){try{var all=JSON.parse(localStorage.getItem(u+'_extras')||'{}');if(obj.med||obj.jour){all[key]=obj;}else{delete all[key];}localStorage.setItem(u+'_extras',JSON.stringify(all));}catch(ex){}}
+function setExtras(u,key,obj){try{var all=JSON.parse(localStorage.getItem(u+'_extras')||'{}');if(obj.med||obj.jour||obj.swim||obj.morn){all[key]=obj;}else{delete all[key];}localStorage.setItem(u+'_extras',JSON.stringify(all));}catch(ex){}}
 function getWorkoutId(u,key){try{var m=JSON.parse(localStorage.getItem(u+'_wids')||'{}');return m[key]||null;}catch(e){return null;}}
 function saveWorkoutId(u,key,wid){try{var m=JSON.parse(localStorage.getItem(u+'_wids')||'{}');m[key]=wid;localStorage.setItem(u+'_wids',JSON.stringify(m));}catch(e){}}
 
@@ -478,10 +480,16 @@ function renderCal(u){
     }
     el.appendChild(inner);
     var ex=getExtras(u,key);
-    if(ex.med||ex.jour){
+    if(ex.morn||ex.swim||ex.med||ex.jour){
       var corner=document.createElement('div');
       corner.className='cal-extras';
-      corner.innerHTML=(ex.med?'&#129504;':'')+(ex.jour?'&#128211;':'');
+      /* priority: morning, swim, meditation, journaling — cap at 2 */
+      var emojis=[];
+      if(ex.morn) emojis.push('&#127749;');
+      if(ex.swim) emojis.push('&#127946;');
+      if(ex.med)  emojis.push('&#129504;');
+      if(ex.jour) emojis.push('&#128211;');
+      corner.innerHTML=emojis.slice(0,2).join('');
       el.appendChild(corner);
     }
     el.addEventListener('click',(function(k,usr){return function(){openDayPicker(k,usr);};})(key,u));
@@ -524,6 +532,8 @@ function openDayPicker(key,u){
     '<button class="dp-close" id="dpClose">&#x2715;</button></div>'+
     '<div class="dp-opts" id="dpOpts">'+optsHtml+'</div>'+
     '<div class="dp-extras">'+
+      '<button class="dp-extra'+(extras.morn?' sel-morn':'')+'" id="dpMorn">&#127749; Morning</button>'+
+      '<button class="dp-extra'+(extras.swim?' sel-swim':'')+'" id="dpSwim">&#127946; Swim</button>'+
       '<button class="dp-extra'+(extras.med?' sel-med':'')+'" id="dpMed">&#129504; Meditation</button>'+
       '<button class="dp-extra'+(extras.jour?' sel-jour':'')+'" id="dpJour">&#128211; Journaling</button>'+
     '</div>'+
@@ -553,6 +563,18 @@ function openDayPicker(key,u){
     this.classList.toggle('sel-jour',!!ex.jour);
     renderCal(u);
     toast(ex.jour?'&#128211; Journaling logged.':'Journaling removed.');
+  });
+  document.getElementById('dpMorn').addEventListener('click',function(){
+    var ex=getExtras(u,key);ex.morn=!ex.morn;setExtras(u,key,ex);
+    this.classList.toggle('sel-morn',!!ex.morn);
+    renderCal(u);
+    toast(ex.morn?'&#127749; Morning routine logged.':'Morning routine removed.');
+  });
+  document.getElementById('dpSwim').addEventListener('click',function(){
+    var ex=getExtras(u,key);ex.swim=!ex.swim;setExtras(u,key,ex);
+    this.classList.toggle('sel-swim',!!ex.swim);
+    renderCal(u);
+    toast(ex.swim?'&#127946; Swim logged.':'Swim removed.');
   });
   if(current){
     document.getElementById('dpClear').addEventListener('click',function(){
