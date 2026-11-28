@@ -194,6 +194,18 @@ body { background:var(--bg); color:var(--text); font-family:var(--ui); min-heigh
 .video-desc { font-size:11px; color:var(--muted); line-height:1.4; }
 
 /* ── Suggested next banner ── */
+.upnext { background:var(--surface); border:2px solid var(--accent); border-radius:var(--radius); padding:16px; margin-bottom:14px; }
+.upnext-label { font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+.upnext-name { font-size:24px; font-weight:700; color:var(--text); line-height:1.15; }
+.upnext-sub { font-size:13px; color:var(--dim); margin:4px 0 12px; }
+.upnext-btn { width:100%; padding:16px; font-size:17px; font-weight:700; border:none; border-radius:var(--radius); background:var(--accent); color:#fff; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.upnext.done { border-color:var(--border); }
+.upnext.done .upnext-label { color:var(--dim); }
+.upnext-tmrw { font-family:var(--mono); font-size:11px; color:var(--dim); margin-top:10px; text-align:center; }
+.wo-card.cardio { border-left-color:var(--c-cardio); }
+.wo-card.yoga { border-left-color:var(--c-yoga); }
+.wo-card.cardio .wo-type { color:var(--c-cardio); }
+.wo-card.yoga .wo-type { color:var(--c-yoga); }
 .nudge-banner {
   background:var(--surface); border:1px solid var(--border);
   border-left:3px solid var(--accent);
@@ -289,6 +301,7 @@ body { background:var(--bg); color:var(--text); font-family:var(--ui); min-heigh
 <div class="tab-panel" id="tab-audra">
   <header class="app-header"><span class="app-title">Workout Tracker</span><span class="app-date" id="audraDate"></span></header>
   <div class="panel">
+    <div class="upnext" id="audraUpNext"></div>
     <div class="cal-header">
       <button class="cal-nav" data-user="audra" data-dir="prev">&#8249;</button>
       <span class="cal-month" id="audraCalMonth"></span>
@@ -397,6 +410,8 @@ var ABBREV = {
   'grip-carry':'GC', 'pushup-progression':'PU',
   'full-body-db':'FB', 'active-recovery':'AR',
   'barbell-intro':'BB',
+  'audra-full-body-a':'FA', 'audra-full-body-b':'FB', 'audra-quick-flow':'QF',
+  'audra-stretch-strengthen':'SS', 'audra-lower-glutes':'LG', 'audra-core-posture':'CP', 'audra-cardio':'CD',
   /* quick-log type fallbacks */
   'upper':'UP', 'lower':'LO', 'climb':'CL',
   'cardio':'CA', 'yoga':'YO', 'walk':'WK'
@@ -448,6 +463,47 @@ function switchTab(tab){
   if(tab==='kevin'||tab==='audra') renderCal(tab);
 }
 
+/* ── Audra schedule: day of week (0=Sun..6=Sat). Edit freely. ── */
+var AUDRA_SCHEDULE = {
+  0:{id:'audra-stretch-strengthen', blurb:'Recovery & core + restorative yoga'},
+  1:{id:'audra-lower-glutes',       blurb:'Strength \u2014 lower body'},
+  2:{id:'audra-cardio',             blurb:'Cardio \u2014 low impact, no jumping'},
+  3:{yoga:true, name:'Yoga Day',    blurb:'Pick a video and flow'},
+  4:{id:'audra-core-posture',       blurb:'Strength \u2014 core & posture'},
+  5:{id:'audra-full-body-b',        blurb:'Strength \u2014 full body'},
+  6:{id:'audra-quick-flow',         blurb:'Short circuit + longer yoga'}
+};
+var WDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function schedName(e){
+  if(e.name)return e.name;
+  var w=users.audra.workouts.concat(users.audra.archived||[]).find(function(x){return x.id===e.id;});
+  return w?w.name:'Workout';
+}
+function renderUpNext(dowOverride){
+  var box=document.getElementById('audraUpNext'); if(!box)return;
+  var dow=(typeof dowOverride==='number')?dowOverride:new Date().getDay(), e=AUDRA_SCHEDULE[dow], t=AUDRA_SCHEDULE[(dow+1)%7];
+  var done=!!getLogs('audra')[todayKey()];
+  box.className='upnext'+(done?' done':'');
+  box.innerHTML='';
+  var l=document.createElement('div');l.className='upnext-label';
+  l.textContent=(done?'\u2713 Done for today':'Up next')+' \u00b7 '+WDAYS[dow];
+  var n=document.createElement('div');n.className='upnext-name';n.textContent=schedName(e);
+  var sb=document.createElement('div');sb.className='upnext-sub';sb.textContent=e.blurb;
+  box.appendChild(l);box.appendChild(n);box.appendChild(sb);
+  if(!done){
+    var b=document.createElement('button');b.className='upnext-btn';
+    b.textContent=e.yoga?'Open yoga videos':'Start workout';
+    b.addEventListener('click',function(){
+      if(e.yoga){switchTab('videos');}
+      else{openCard(e.id,'audra');}
+    });
+    box.appendChild(b);
+  }
+  var tm=document.createElement('div');tm.className='upnext-tmrw';
+  tm.textContent='Tomorrow: '+schedName(t);
+  box.appendChild(tm);
+}
+
 /* ── Calendar ── */
 function renderCal(u){
   var s=users[u]; var logs=getLogs(u); var today=todayKey();
@@ -461,7 +517,7 @@ function renderCal(u){
     var key=mkKey(s.calY,s.calM,d);
     var type=logs[key]||null;
     var wid=getWorkoutId(u,key);
-    var abbr=wid?ABBREV[wid]:(type?ABBREV[type]:'');
+    var abbr=(wid&&ABBREV[wid])||(type&&ABBREV[type])||'';
     var el=document.createElement('div');
     el.className='cal-day'+(type&&ACT[type]?' '+ACT[type].cls:'')+(key===today?' today':'');
     if(type&&ACT[type]) el.title=(ACT[type].label+(wid&&users[u].workouts.concat(users[u].archived||[]).find(function(x){return x.id===wid;})?(' — '+(users[u].workouts.concat(users[u].archived||[]).find(function(x){return x.id===wid;})||{name:''}).name):''));
@@ -497,6 +553,7 @@ function renderCal(u){
   }
   updateStreak(u);
   refreshQBtns(u);
+  if(u==='audra')renderUpNext();
 }
 
 function updateStreak(u){
@@ -926,6 +983,7 @@ document.addEventListener('DOMContentLoaded',function(){
         populateArchive('kevin');
         populateArchive('audra');
         if(u==='kevin')renderNudge();
+        if(u==='audra')renderUpNext();
       })
       .catch(function(){users[u].workouts=[];users[u].archived=[];renderCards(u);});
   }
