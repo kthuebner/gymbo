@@ -243,6 +243,216 @@
         }
       ],
       "progression": "Progression here is longer holds and better form. When 2 rounds feels easy, add a third. Never add load to this session."
+    },
+    {
+      "id": "audra-lower-glutes",
+      "name": "Lower Body & Glutes",
+      "type": "lower",
+      "typeLabel": "Lower body",
+      "blocks": [
+        {
+          "title": "Block 1 — Strength (straight sets)",
+          "rest": "60–75s rest between sets",
+          "note": "3 sets — controlled reps, form over weight",
+          "exercises": [
+            {
+              "name": "Goblet squat",
+              "sets": "3 × 10–12",
+              "note": "8–10 lb DB",
+              "tip": "DB at chest, sit down between your heels, drive through the whole foot."
+            },
+            {
+              "name": "Romanian deadlift",
+              "sets": "3 × 10–12",
+              "note": "A DB in each hand, 8–10 lb",
+              "tip": "Soft knees, push hips straight back, DBs slide down thighs. Feel the hamstrings stretch, then squeeze glutes to stand."
+            },
+            {
+              "name": "Glute bridge",
+              "sets": "3 × 15",
+              "note": "DB across hips when easy",
+              "tip": "Drive through heels, squeeze hard at the top for 1 second."
+            }
+          ]
+        },
+        {
+          "title": "Block 2 — Glute circuit",
+          "rest": "45–60s between rounds",
+          "note": "2 rounds",
+          "exercises": [
+            {
+              "name": "Reverse lunge",
+              "sets": "2 × 8 per side",
+              "note": "Bodyweight or light DBs",
+              "tip": "Step back, drop the back knee toward the floor, push through the front heel. Torso tall."
+            },
+            {
+              "name": "Resistance band hip abduction",
+              "sets": "2 × 15 per side",
+              "note": "Band above knees",
+              "tip": "Slow out, slower back. Don't let the band snap."
+            },
+            {
+              "name": "Side-lying clam shell",
+              "sets": "2 × 15 per side",
+              "note": "Band above knees",
+              "tip": "Hips stacked, open the top knee, keep the pelvis still."
+            }
+          ]
+        },
+        {
+          "title": "Yoga finish",
+          "rest": "No rest — flow at your own pace",
+          "note": "5–10 min to finish",
+          "exercises": [
+            {
+              "name": "Yoga flow",
+              "sets": "5–10 min",
+              "note": "Lower body — hips, hamstrings, glutes",
+              "tip": "Low lunge, pigeon, supine figure-four, legs up the wall."
+            }
+          ]
+        }
+      ],
+      "progression": "When 3 × 12 feels easy, add 2–5 lbs on squats and RDLs. Add reps on the circuit before adding resistance."
+    },
+    {
+      "id": "audra-core-posture",
+      "name": "Core & Posture",
+      "type": "lower",
+      "typeLabel": "Core",
+      "blocks": [
+        {
+          "title": "Block 1 — Core",
+          "rest": "30–45s rest",
+          "note": "2–3 rounds — slow and controlled",
+          "exercises": [
+            {
+              "name": "Dead bug",
+              "sets": "3 × 8 per side",
+              "note": "Exhale on each rep",
+              "tip": "Lower back stays glued to the floor. Shrink the range if it lifts."
+            },
+            {
+              "name": "Bird-dog",
+              "sets": "3 × 8 per side",
+              "note": "Hold 2–3 seconds",
+              "tip": "Hips level, reach long through fingertips and heel."
+            },
+            {
+              "name": "Forearm plank",
+              "sets": "3 × 20–30 sec",
+              "note": "Drop to knees if needed",
+              "tip": "Straight line head to heels, ribs pulled down, squeeze glutes."
+            },
+            {
+              "name": "Side plank",
+              "sets": "2 × 15–20 sec per side",
+              "note": "Knees down is fine",
+              "tip": "Stack shoulders over elbow, lift hips, keep the body long."
+            }
+          ]
+        },
+        {
+          "title": "Block 2 — Posture",
+          "rest": "30s between rounds",
+          "note": "2 rounds",
+          "exercises": [
+            {
+              "name": "Resistance band pull-apart",
+              "sets": "2 × 15",
+              "note": "",
+              "tip": "Arms straight, pull the band to your chest, squeeze shoulder blades."
+            },
+            {
+              "name": "Single-arm DB row",
+              "sets": "2 × 10 per side",
+              "note": "8–10 lb DB",
+              "tip": "Pull elbow back and up; feel the back, not just the arm."
+            }
+          ]
+        },
+        {
+          "title": "Yoga finish",
+          "rest": "No rest — flow at your own pace",
+          "note": "5–10 min to finish",
+          "exercises": [
+            {
+              "name": "Yoga flow",
+              "sets": "5–10 min",
+              "note": "Spine and hips — cat-cow, child's pose, seated twist",
+              "tip": "Cat-cow, thread the needle, child's pose, supine twist."
+            }
+          ]
+        }
+      ],
+      "progression": "Add 5 seconds to holds or one more round before adding any load."
+    },
+    {
+      "id": "audra-cardio",
+      "name": "Low-Impact Cardio",
+      "type": "cardio",
+      "typeLabel": "Cardio",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "rest": "None",
+          "note": "3 minutes — easy pace",
+          "exercises": [
+            {
+              "name": "March in place",
+              "sets": "3 min",
+              "note": "Swing the arms",
+              "tip": "Start easy and bring the knees up a little higher each minute."
+            }
+          ]
+        },
+        {
+          "title": "Intervals (no jumping)",
+          "rest": "30s rest between rounds",
+          "note": "4 rounds — 40 sec work / 20 sec easy per move",
+          "exercises": [
+            {
+              "name": "Fast march with high knees",
+              "sets": "40 sec on / 20 off",
+              "note": "Low impact, keep feet quiet",
+              "tip": "Drive knees up and pump the arms. One foot always stays on the floor."
+            },
+            {
+              "name": "Bodyweight squat",
+              "sets": "40 sec on / 20 off",
+              "note": "Steady rhythm",
+              "tip": "Sit back and down, stand tall. Keep it moving."
+            },
+            {
+              "name": "Heavy bag punches",
+              "sets": "40 sec on / 20 off",
+              "note": "Jab–cross, light and quick",
+              "tip": "Rotate from the hips, stay on the balls of your feet, relax the shoulders. Swap in shadow boxing if the bag is busy."
+            },
+            {
+              "name": "Side step lunge",
+              "sets": "40 sec on / 20 off",
+              "note": "Alternate sides",
+              "tip": "Big step out, hips back, push back to center."
+            }
+          ]
+        },
+        {
+          "title": "Cool-down",
+          "rest": "None",
+          "note": "5 minutes",
+          "exercises": [
+            {
+              "name": "Easy walk + stretch",
+              "sets": "5 min",
+              "note": "Let heart rate come down",
+              "tip": "Slow march, then calf, quad and hamstring stretches."
+            }
+          ]
+        }
+      ],
+      "progression": "Add a round (up to 6) or stretch work to 45 sec before anything else. Stay no-jump."
     }
   ],
   "archived": []
