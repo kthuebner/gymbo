@@ -198,6 +198,7 @@ body { background:var(--bg); color:var(--text); font-family:var(--ui); min-heigh
 .upnext-label { font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
 .upnext-name { font-size:24px; font-weight:700; color:var(--text); line-height:1.15; }
 .upnext-sub { font-size:13px; color:var(--dim); margin:4px 0 12px; }
+.upnext-why { font-size:12px; color:var(--accent); margin:4px 0 0; }
 .upnext-btn { width:100%; padding:16px; font-size:17px; font-weight:700; border:none; border-radius:var(--radius); background:var(--accent); color:#fff; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .upnext.done { border-color:var(--border); }
 .upnext.done .upnext-label { color:var(--dim); }
@@ -229,6 +230,14 @@ body { background:var(--bg); color:var(--text); font-family:var(--ui); min-heigh
   .ex-sets { font-size:13px; }
   .rand-ex-name { font-size:20px; }
 }
+.vid-chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+.vid-chip { padding:9px 14px; font-size:13px; font-weight:600; background:var(--surface); color:var(--dim); border:1px solid var(--border); border-radius:20px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.vid-chip.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+.vid-tag { font-family:var(--mono); font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:3px; }
+.vid-empty { font-family:var(--mono); font-size:11px; color:var(--dim); padding:10px 0 4px; }
+.bk-row { display:flex; gap:8px; margin-bottom:8px; }
+.bk-btn { flex:1; padding:12px; font-size:14px; font-weight:600; background:var(--surface); color:var(--text); border:1px solid var(--border2,var(--border)); border-radius:var(--radius); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.bk-msg { font-family:var(--mono); font-size:11px; color:var(--dim); min-height:16px; margin-bottom:16px; }
 </style>
 </head>
 <body class="theme-kevin">
@@ -244,6 +253,7 @@ body { background:var(--bg); color:var(--text); font-family:var(--ui); min-heigh
 <div class="tab-panel active" id="tab-kevin">
   <header class="app-header"><span class="app-title">Workout Tracker</span><span class="app-date" id="kevinDate"></span></header>
   <div class="panel">
+    <div class="upnext" id="kevinUpNext"></div>
     <div class="cal-header">
       <button class="cal-nav" data-user="kevin" data-dir="prev">&#8249;</button>
       <span class="cal-month" id="kevinCalMonth"></span>
@@ -295,6 +305,13 @@ body { background:var(--bg); color:var(--text); font-family:var(--ui); min-heigh
   </div>
   <div class="wo-grid" id="kevinWoGrid"></div>
   <div class="wo-open" id="kevinWoOpen"></div>
+  <div class="divider"></div>
+  <span class="slabel">Backup &amp; transfer</span>
+  <div class="bk-row">
+    <button class="bk-btn" data-bk="export">Export logs</button>
+    <button class="bk-btn" data-bk="import">Import logs</button>
+  </div>
+  <div class="bk-msg"></div>
 </div>
 
 <!-- AUDRA TAB -->
@@ -345,25 +362,20 @@ body { background:var(--bg); color:var(--text); font-family:var(--ui); min-heigh
   <span class="slabel" style="margin-bottom:10px">Workouts</span>
   <div class="wo-grid" id="audraWoGrid"></div>
   <div class="wo-open" id="audraWoOpen"></div>
+  <div class="divider"></div>
+  <span class="slabel">Backup &amp; transfer</span>
+  <div class="bk-row">
+    <button class="bk-btn" data-bk="export">Export logs</button>
+    <button class="bk-btn" data-bk="import">Import logs</button>
+  </div>
+  <div class="bk-msg"></div>
 </div>
 
 <!-- VIDEOS TAB -->
 <div class="tab-panel" id="tab-videos">
   <header class="app-header"><span class="app-title">Videos</span><span class="app-date" id="videoDate"></span></header>
-  <div class="video-grid">
-    <div class="video-card"><div class="video-embed"><iframe src="https://www.youtube.com/embed/WltkvVB_lfM?si=OWSx2-GjMj_GQwiT" title="Power and Balance Yoga" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-meta"><div class="video-title">Power &amp; Balance Yoga</div><div class="video-desc">Strength and balance focused yoga flow</div></div></div>
-    <div class="video-card"><div class="video-embed"><iframe src="https://www.youtube.com/embed/qus4gntUw-o?si=17xGh_J28PLMRq00" title="15 Minute Leg Workout" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-meta"><div class="video-title">15 Minute Leg Workout</div><div class="video-desc">Quick lower body strength session</div></div></div>
-    <div class="video-card"><div class="video-embed"><iframe src="https://www.youtube.com/embed/fxT-5bmzWbk?si=9tBl7iOQddFM-d1m" title="20 Min Yoga Flow" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-meta"><div class="video-title">20 Min Yoga Flow</div><div class="video-desc">Beginner friendly, gentle full body</div></div></div>
-    <div class="video-card"><div class="video-embed"><iframe src="https://www.youtube.com/embed/7BEhZLHfL2Q?si=ccWCh1BXRyg78ajo" title="10 Min Yoga Stretch" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-meta"><div class="video-title">10 Min Yoga Stretch</div><div class="video-desc">Quick mobility and stretch session</div></div></div>
-    <div class="video-card"><div class="video-embed"><iframe src="https://www.youtube.com/embed/N8-sNE4VRwI?si=3JZu8JhomNKHbjCn" title="Dumbbell Leg Workout" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-meta"><div class="video-title">Dumbbell Leg Workout</div><div class="video-desc">Lower body strength with dumbbells</div></div></div>
-    <div class="video-card"><div class="video-embed"><iframe src="https://www.youtube.com/embed/bVVfE0M5CNw?si=PKrMN08gQciHkWh2" title="Chest and Shoulders Workout" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-meta"><div class="video-title">Chest &amp; Shoulders Workout</div><div class="video-desc">Upper body push day</div></div></div>
-    <div class="video-card"><div class="video-embed"><iframe src="https://www.youtube.com/embed/XwC7MDDsbDs?si=DSDqGY1l64govF7Q" title="Restorative Yoga" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-meta"><div class="video-title">Restorative Yoga</div><div class="video-desc">Gentle restorative yoga practice</div></div></div>
-    <div class="video-card"><div class="video-placeholder"><div class="video-placeholder-inner"><div class="video-placeholder-icon">&#9654;</div><div style="font-family:var(--mono);font-size:10px;color:var(--dim)">Add video 8</div></div></div><div class="video-meta"><div class="video-title" style="color:var(--dim)">Placeholder</div><div class="video-desc">Replace with embed code in index.html</div></div></div>
-    <div class="video-card"><div class="video-placeholder"><div class="video-placeholder-inner"><div class="video-placeholder-icon">&#9654;</div><div style="font-family:var(--mono);font-size:10px;color:var(--dim)">Add video 9</div></div></div><div class="video-meta"><div class="video-title" style="color:var(--dim)">Placeholder</div><div class="video-desc">Replace with embed code in index.html</div></div></div>
-    <div class="video-card"><div class="video-placeholder"><div class="video-placeholder-inner"><div class="video-placeholder-icon">&#9654;</div><div style="font-family:var(--mono);font-size:10px;color:var(--dim)">Add video 10</div></div></div><div class="video-meta"><div class="video-title" style="color:var(--dim)">Placeholder</div><div class="video-desc">Replace with embed code in index.html</div></div></div>
-    <div class="video-card"><div class="video-placeholder"><div class="video-placeholder-inner"><div class="video-placeholder-icon">&#9654;</div><div style="font-family:var(--mono);font-size:10px;color:var(--dim)">Add video 11</div></div></div><div class="video-meta"><div class="video-title" style="color:var(--dim)">Placeholder</div><div class="video-desc">Replace with embed code in index.html</div></div></div>
-    <div class="video-card"><div class="video-placeholder"><div class="video-placeholder-inner"><div class="video-placeholder-icon">&#9654;</div><div style="font-family:var(--mono);font-size:10px;color:var(--dim)">Add video 12</div></div></div><div class="video-meta"><div class="video-title" style="color:var(--dim)">Placeholder</div><div class="video-desc">Replace with embed code in index.html</div></div></div>
-  </div>
+  <div class="vid-chips" id="vidChips"></div>
+  <div id="vidList"></div>
 </div>
 
 <!-- RANDOM TAB -->
@@ -463,44 +475,93 @@ function switchTab(tab){
   if(tab==='kevin'||tab==='audra') renderCal(tab);
 }
 
-/* ── Audra schedule: day of week (0=Sun..6=Sat). Edit freely. ── */
-var AUDRA_SCHEDULE = {
-  0:{id:'audra-stretch-strengthen', blurb:'Recovery & core + restorative yoga'},
-  1:{id:'audra-lower-glutes',       blurb:'Strength \u2014 lower body'},
-  2:{id:'audra-cardio',             blurb:'Cardio \u2014 low impact, no jumping'},
-  3:{yoga:true, name:'Yoga Day',    blurb:'Pick a video and flow'},
-  4:{id:'audra-core-posture',       blurb:'Strength \u2014 core & posture'},
-  5:{id:'audra-full-body-b',        blurb:'Strength \u2014 full body'},
-  6:{id:'audra-quick-flow',         blurb:'Short circuit + longer yoga'}
+/* ── Weekly schedules: day of week (0=Sun..6=Sat). Edit freely. ──
+   id = workout id; yoga:true opens the Videos tab on Yoga; no id = suggestion only. */
+var SCHEDULES = {
+  audra: {
+    0:{id:'audra-stretch-strengthen', blurb:'Recovery & core + restorative yoga'},
+    1:{id:'audra-lower-glutes',       blurb:'Strength \u2014 lower body'},
+    2:{id:'audra-cardio',             blurb:'Cardio \u2014 low impact, no jumping'},
+    3:{yoga:true, name:'Yoga Day',    blurb:'Pick a video and flow'},
+    4:{id:'audra-core-posture',       blurb:'Strength \u2014 core & posture'},
+    5:{id:'audra-full-body-b',        blurb:'Strength \u2014 full body'},
+    6:{id:'audra-quick-flow',         blurb:'Short circuit + longer yoga'}
+  },
+  kevin: {
+    0:{id:'upper-pull',               blurb:'Upper body \u2014 pull'},
+    1:{id:'upper-push',               blurb:'Upper body \u2014 push'},
+    2:{id:'lower-squat',              blurb:'Lower body \u2014 squat'},
+    3:{yoga:true, name:'Yoga / Rest', blurb:'Pick a video or take it easy'},
+    4:{name:'Walk / Other',            blurb:'Climb, bag, walk \u2014 your call'},
+    5:{id:'lower-hinge',              blurb:'Lower body \u2014 hinge'},
+    6:{name:'Walk / Other',            blurb:'Climb, bag, walk \u2014 your call'}
+  }
 };
 var WDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-function schedName(e){
+function schedName(u,e){
   if(e.name)return e.name;
-  var w=users.audra.workouts.concat(users.audra.archived||[]).find(function(x){return x.id===e.id;});
+  var w=users[u].workouts.concat(users[u].archived||[]).find(function(x){return x.id===e.id;});
   return w?w.name:'Workout';
 }
-function renderUpNext(dowOverride){
-  var box=document.getElementById('audraUpNext'); if(!box)return;
-  var dow=(typeof dowOverride==='number')?dowOverride:new Date().getDay(), e=AUDRA_SCHEDULE[dow], t=AUDRA_SCHEDULE[(dow+1)%7];
-  var done=!!getLogs('audra')[todayKey()];
+/* Kevin only: the weekly default gets adjusted by what was logged in the last 2 days. */
+var KEV_PART={'upper-push':'upper','upper-pull':'upper','lower-squat':'lower','lower-hinge':'lower'};
+function dateOff(off){var d=new Date();d.setDate(d.getDate()+off);return d;}
+function keyOff(off){var d=dateOff(off);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+function lastDoneDate(u,id){
+  var logs=getLogs(u);
+  return Object.keys(logs).filter(function(k){return getWorkoutId(u,k)===id;}).sort().pop()||'';
+}
+function schedEntry(u,id){
+  var sch=SCHEDULES[u];
+  for(var i=0;i<7;i++){if(sch[i].id===id)return sch[i];}
+  return {id:id,blurb:''};
+}
+function suggest(u,off){
+  var e=SCHEDULES[u][dateOff(off).getDay()];
+  if(u!=='kevin'||!e.id||!KEV_PART[e.id])return {e:e,why:''};
+  var logs=getLogs(u), y=logs[keyOff(off-1)], y2=logs[keyOff(off-2)];
+  var climbed=(y==='climb'||y2==='climb');
+  var climbWhen=(y==='climb')?'yesterday':'2 days ago';
+  function block(id){
+    if(KEV_PART[id]==='upper'&&y==='upper')return 'you trained upper body yesterday';
+    if(KEV_PART[id]==='lower'&&y==='lower')return 'you trained lower body yesterday';
+    if(id==='upper-pull'&&climbed)return 'you climbed '+climbWhen+' (saving your pull)';
+    return '';
+  }
+  var why=block(e.id);
+  if(!why)return {e:e,why:''};
+  var ids=Object.keys(KEV_PART).filter(function(id){return !block(id);});
+  var opp=KEV_PART[e.id]==='upper'?'lower':'upper';
+  var pool=ids.filter(function(id){return KEV_PART[id]===opp;});
+  if(!pool.length)pool=ids;
+  if(!pool.length)return {e:{name:'Rest / Walk',blurb:'Easy day \u2014 your call'},why:'Switched from '+schedName(u,e)+' \u2014 '+why};
+  pool.sort(function(a,b){return lastDoneDate(u,a)<lastDoneDate(u,b)?-1:1;});
+  var pick=schedEntry(u,pool[0]);
+  return {e:pick,why:'Switched from '+schedName(u,e)+' \u2014 '+why};
+}
+function renderUpNext(u){
+  var box=document.getElementById(u+'UpNext'); if(!box)return;
+  var dow=new Date().getDay(), sg=suggest(u,0), e=sg.e, t=suggest(u,1).e;
+  var done=!!getLogs(u)[todayKey()];
   box.className='upnext'+(done?' done':'');
   box.innerHTML='';
   var l=document.createElement('div');l.className='upnext-label';
   l.textContent=(done?'\u2713 Done for today':'Up next')+' \u00b7 '+WDAYS[dow];
-  var n=document.createElement('div');n.className='upnext-name';n.textContent=schedName(e);
+  var n=document.createElement('div');n.className='upnext-name';n.textContent=schedName(u,e);
   var sb=document.createElement('div');sb.className='upnext-sub';sb.textContent=e.blurb;
   box.appendChild(l);box.appendChild(n);box.appendChild(sb);
-  if(!done){
+  if(sg.why&&!done){var wy=document.createElement('div');wy.className='upnext-why';wy.textContent=sg.why;box.insertBefore(wy,sb);}
+  if(!done&&(e.id||e.yoga)){
     var b=document.createElement('button');b.className='upnext-btn';
     b.textContent=e.yoga?'Open yoga videos':'Start workout';
     b.addEventListener('click',function(){
-      if(e.yoga){switchTab('videos');}
-      else{openCard(e.id,'audra');}
+      if(e.yoga){switchTab('videos');setVideoCat('Yoga');}
+      else{openCard(e.id,u);}
     });
     box.appendChild(b);
   }
   var tm=document.createElement('div');tm.className='upnext-tmrw';
-  tm.textContent='Tomorrow: '+schedName(t);
+  tm.textContent='Tomorrow: '+schedName(u,t);
   box.appendChild(tm);
 }
 
@@ -553,7 +614,7 @@ function renderCal(u){
   }
   updateStreak(u);
   refreshQBtns(u);
-  if(u==='audra')renderUpNext();
+  renderUpNext(u);
 }
 
 function updateStreak(u){
@@ -855,6 +916,7 @@ function spinRandom(){
 
 /* ── Suggested next (Kevin only) ── */
 function renderNudge(){
+  return; /* replaced by the Up Next card */
   var banner=document.getElementById('kevinNudge');
   if(!banner)return;
   // Find last logged day for Kevin
@@ -983,7 +1045,7 @@ document.addEventListener('DOMContentLoaded',function(){
         populateArchive('kevin');
         populateArchive('audra');
         if(u==='kevin')renderNudge();
-        if(u==='audra')renderUpNext();
+        renderUpNext(u);
       })
       .catch(function(){users[u].workouts=[];users[u].archived=[];renderCards(u);});
   }
@@ -997,6 +1059,102 @@ document.addEventListener('DOMContentLoaded',function(){
   renderCal('kevin');
   renderCal('audra');
 });
+
+/* ── Backup: export / import (merge) ── */
+var BK_KEYS=['kevin_wt_logs','kevin_wt_last','kevin_wids','kevin_extras','audra_wt_logs','audra_wt_last','audra_wids','audra_extras'];
+function bkMsg(t){document.querySelectorAll('.bk-msg').forEach(function(m){m.textContent=t;});}
+function bkExport(){
+  var out={app:'workout-tracker',version:1,exported:new Date().toISOString(),data:{}};
+  BK_KEYS.forEach(function(k){try{var v=localStorage.getItem(k);if(v)out.data[k]=JSON.parse(v);}catch(e){}});
+  var blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='workout-backup-'+todayKey()+'.json';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  var n=0;Object.keys(out.data).forEach(function(k){if(/_logs$/.test(k))n+=Object.keys(out.data[k]).length;});
+  bkMsg('Exported '+n+' logged days.');
+}
+function bkImport(file){
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var j=JSON.parse(r.result);
+      if(!j||j.app!=='workout-tracker'||!j.data)throw new Error('bad');
+      var added=0;
+      BK_KEYS.forEach(function(k){
+        var inc=j.data[k];if(!inc||typeof inc!=='object')return;
+        var cur={};try{cur=JSON.parse(localStorage.getItem(k)||'{}')||{};}catch(e){}
+        Object.keys(inc).forEach(function(d){
+          if(/_logs$/.test(k)&&!(d in cur))added++;
+          cur[d]=inc[d];
+        });
+        localStorage.setItem(k,JSON.stringify(cur));
+      });
+      ['kevin','audra'].forEach(function(u){renderCal(u);});
+      if(typeof renderNudge==='function')renderNudge();
+      bkMsg('Imported. '+added+' new days added (matching days took the imported entry).');
+    }catch(e){bkMsg('That file is not a workout backup.');}
+  };
+  r.readAsText(file);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var inp=document.createElement('input');inp.type='file';inp.accept='application/json,.json';inp.style.display='none';
+  inp.addEventListener('change',function(){if(inp.files&&inp.files[0])bkImport(inp.files[0]);inp.value='';});
+  document.body.appendChild(inp);
+  document.querySelectorAll('.bk-btn').forEach(function(b){
+    b.addEventListener('click',function(){if(b.getAttribute('data-bk')==='export')bkExport();else inp.click();});
+  });
+});
+
+/* ── Videos ──
+   To add a video: paste a line in VIDEOS. id = the part after v= in the YouTube link
+   (or after youtu.be/). cat must match one of VIDEO_CATS. */
+var VIDEO_CATS = ['Yoga','Legs','Core','Arms','Back','Meditation'];
+var VIDEOS = [
+  /* {cat:'Yoga', id:'XXXXXXXXXXX', title:'20 Min Yoga Flow', desc:'Full body, beginner friendly'}, */
+  {cat:'Yoga', id:'IemOaCINH6I', title:'30 Minute Yoga Flow', desc:''},
+  {cat:'Yoga', id:'Dlv_XgO5cNU', title:'25 Minute Daily Yoga', desc:''},
+  {cat:'Yoga', id:'tRUKrj-BdKM', title:'20 Minute Daily Yoga Flow', desc:''},
+  {cat:'Legs', id:'qus4gntUw-o', title:'15 Minute Home Leg Workout', desc:''},
+  {cat:'Arms', id:'yThpr83Xcmo', title:'10 Minute Upper Body Push Workout', desc:''},
+  {cat:'Yoga', id:'BPK9WNtpBgk', title:'22 Minute Yoga - Easy', desc:''},
+  {cat:'Yoga', id:'WltkvVB_lfM', title:'30 Minute Power and Balance Yoga', desc:''},
+];
+var vidCat = 'All';
+function setVideoCat(c){vidCat=c;renderVideos();}
+function renderVideos(){
+  var chips=document.getElementById('vidChips'), list=document.getElementById('vidList');
+  if(!chips||!list)return;
+  chips.innerHTML='';list.innerHTML='';
+  ['All'].concat(VIDEO_CATS).forEach(function(c){
+    var b=document.createElement('button');b.className='vid-chip'+(c===vidCat?' active':'');b.textContent=c;
+    b.addEventListener('click',function(){setVideoCat(c);});chips.appendChild(b);
+  });
+  var vs=VIDEOS.filter(function(v){return vidCat==='All'||v.cat===vidCat;});
+  if(!vs.length){
+    var e=document.createElement('div');e.className='vid-empty';
+    e.textContent=VIDEOS.length?'No videos in this category yet.':'No videos added yet.';
+    list.appendChild(e);return;
+  }
+  var g=document.createElement('div');g.className='video-grid';
+  vs.forEach(function(v){
+    var card=document.createElement('div');card.className='video-card';
+    var em=document.createElement('div');em.className='video-embed';
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube.com/embed/'+encodeURIComponent(v.id);
+    f.title=v.title||'';f.loading='lazy';f.setAttribute('allowfullscreen','');
+    f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    f.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    em.appendChild(f);card.appendChild(em);
+    var m=document.createElement('div');m.className='video-meta';
+    var tg=document.createElement('div');tg.className='vid-tag';tg.textContent=v.cat;m.appendChild(tg);
+    var t=document.createElement('div');t.className='video-title';t.textContent=v.title||'';m.appendChild(t);
+    if(v.desc){var d=document.createElement('div');d.className='video-desc';d.textContent=v.desc;m.appendChild(d);}
+    card.appendChild(m);g.appendChild(card);
+  });
+  list.appendChild(g);
+}
+document.addEventListener('DOMContentLoaded',renderVideos);
 </script>
 </body>
 </html>
